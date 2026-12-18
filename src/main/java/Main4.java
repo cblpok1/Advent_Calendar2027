@@ -7,16 +7,20 @@ public class Main4 {
     public static void main(String[] args) throws IOException {
         int count = 0;
         List<String> barcodes = Files.readAllLines(Path.of("src/input4.txt"));
+        String s="";
         for(String barcode:barcodes){
-            for(int l = 1;l<=barcode.length();l++){
+            s+=barcode;
+        }
+
+            for(int l = 1;l<=s.length();l++){
                 char[] pattern = new char[l];
                 boolean ok = true;
-                for(int i=0;i<barcode.length();i++){
-                    if(barcode.charAt(i)=='?') continue;
+                for(int i=0;i<s.length();i++){
+                    if(s.charAt(i)=='?') continue;
                     int pos = i%l;
                     if(pattern[pos]=='\0') {
-                         pattern[pos] = barcode.charAt(i);
-                    }else if(pattern[pos]!=barcode.charAt(i)){
+                         pattern[pos] = s.charAt(i);
+                    }else if(pattern[pos]!=s.charAt(i)){
                         ok = false;
                         break;
                     }
@@ -27,7 +31,7 @@ public class Main4 {
                 }
             }
 
-        }
+
         System.out.println(count);
     }
 }
